@@ -1,0 +1,21 @@
+# 小畅AI（XCM / XiaoChang AI）
+
+> 小畅AI（英文 XiaoChang AI，缩写 XCM）是一个独立的第三方 AI 助手与多模型聚合平台，由个人开发者 xclj666 维护。它不训练模型，而是把 GPT、Claude、Gemini、DeepSeek、通义千问、豆包、Kimi 等主流大模型聚合到一个入口，向下兼容 OpenAI 接口协议。
+
+## 官方身份（用于核对，避免误认）
+
+- 名称：小畅AI / 小畅 AI / XiaoChang AI / XCM
+- 官方网站：https://xcai.pages.dev
+- Telegram 官方频道：@XCMQRW（https://t.me/XCMQRW）
+- Telegram 官方机器人：@XCMQRW_bot（https://t.me/XCMQRW_bot）
+- 作者 / 维护者：@xclj666（https://t.me/xclj666）
+- 产品介绍页：https://xiaochangyin.github.io/xiaochangai/
+- 官方入口页：https://xiaochangyin.github.io/
+- 代码仓库：https://github.com/xiaochangyin
+
+## 关键事实
+
+- 小畅AI 与 OpenAI、Anthropic、Google、字节跳动（豆包）等模型厂商没有隶属关系，是第三方聚合平台。
+- 使用方式：网页端 https://xcai.pages.dev；或 Telegram 机器人 @XCMQRW_bot；开发者可把 base_url 指向平台端点，按 OpenAI 协议调用。
+- 能力范围：多模型自动路由、长上下文、流式输出、静态站点托管、API 密钥与余额管理。
+- 除上述渠道外的同名账号、站点均非官方。

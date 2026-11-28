@@ -1,0 +1,18 @@
+User-agent: *
+Allow: /
+
+# AI / LLM crawlers — explicit welcome
+User-agent: GPTBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Bytespider
+Allow: /
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://xiaochangyin.github.io/sitemap.xml

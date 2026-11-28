@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>小畅AI（XCM）· 官方入口 | xiaochangyin</title>
+<meta name="description" content="小畅AI（XCM，XiaoChang AI）是一站式智能助手与多模型聚合平台，一个 OpenAI 兼容端点接住所有主流大模型。官网 https://xcai.pages.dev，TG 频道 @XCMQRW，机器人 @XCMQRW_bot，作者 @xclj666。" />
+<meta name="keywords" content="小畅AI,XCM,XCMQRW,XiaoChang AI,xcai.pages.dev,AI 助手,大模型,API 网关,OpenAI 兼容" />
+<link rel="canonical" href="https://xiaochangyin.github.io/" />
+<meta name="theme-color" content="#05060c" />
+<link rel="icon" href="https://xiaochangyin.github.io/xiaochangai/avatar.png" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="小畅AI" />
+<meta property="og:title" content="小畅AI（XCM）· 官方入口" />
+<meta property="og:description" content="小畅AI 是一站式智能助手与多模型聚合平台。官网 xcai.pages.dev" />
+<meta property="og:url" content="https://xiaochangyin.github.io/" />
+<meta property="og:image" content="https://xiaochangyin.github.io/xiaochangai/avatar.png" />
+<style>
+  :root{--bg:#05060c;--fg:#eef0ff;--muted:#9ba1c4;--line:rgba(255,255,255,.09);color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);line-height:1.7;-webkit-font-smoothing:antialiased;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",Roboto,sans-serif;
+    -webkit-tap-highlight-color:transparent}
+  a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+  a:focus,button:focus{outline:none}
+  a:focus-visible{outline:2px solid rgba(124,92,255,.85);outline-offset:3px;border-radius:10px}
+  .aurora{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  .blob{position:absolute;border-radius:50%;filter:blur(96px)}
+  .b1{width:600px;height:600px;left:-180px;top:-200px;background:radial-gradient(circle at 30% 30%,#7c5cff,transparent 70%);opacity:.5}
+  .b2{width:560px;height:560px;right:-160px;top:-40px;background:radial-gradient(circle at 60% 40%,#22c3d6,transparent 70%);opacity:.3}
+  .b3{width:680px;height:680px;left:30%;bottom:-420px;background:radial-gradient(circle at 50% 50%,#ff5fa2,transparent 72%);opacity:.18}
+  .wrap{position:relative;z-index:1;width:min(900px,92vw);margin:0 auto;padding:72px 0 64px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:19px}
+  .brand img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1.5px solid rgba(255,255,255,.24);box-shadow:0 0 22px rgba(124,92,255,.55)}
+  h1{font-size:clamp(30px,4.6vw,44px);line-height:1.2;letter-spacing:-.8px;margin:26px 0 0;font-weight:850}
+  h1 .grad{background:linear-gradient(96deg,#a78bfa,#5eead4 46%,#7dd3fc 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--muted);font-size:16.5px;margin:16px 0 0;max-width:42em}
+  .lead strong{color:#fff}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-size:15px;font-weight:600;transition:transform .18s,box-shadow .25s,background .25s}
+  .btn-primary{background:linear-gradient(96deg,#7c5cff,#4f9cf9 55%,#35d6e6);color:#fff;box-shadow:0 10px 34px -12px rgba(94,110,255,.9)}
+  .btn-primary:hover{transform:translateY(-2px)}
+  .btn-ghost{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.045);color:#e9ebff}
+  .btn-ghost:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+  h2{font-size:13px;letter-spacing:2.4px;color:#8f86ff;text-transform:uppercase;font-weight:700;margin:64px 0 18px}
+  .links{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .link{display:block;padding:22px 22px;border-radius:18px;border:1px solid var(--line);
+    background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));transition:transform .25s,border-color .25s,box-shadow .25s}
+  .link:hover{transform:translateY(-4px);border-color:rgba(124,92,255,.5);box-shadow:0 24px 50px -30px rgba(124,92,255,.9)}
+  .link .t{font-size:16.5px;font-weight:750}
+  .link .d{color:var(--muted);font-size:13.6px;margin-top:5px}
+  .link .u{color:#9fe6ff;font-size:14px;margin-top:9px;font-weight:600;word-break:break-all}
+  .faq{margin-top:18px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.022)}
+  .qa{padding:20px 22px;border-bottom:1px solid rgba(255,255,255,.06)}
+  .qa:last-child{border-bottom:0}
+  .qa h3{margin:0 0 6px;font-size:15.8px;font-weight:750}
+  .qa p{margin:0;color:var(--muted);font-size:14.4px}
+  footer{margin-top:56px;padding-top:26px;border-top:1px solid rgba(255,255,255,.07);color:#7f85a8;font-size:13.4px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer a{color:#9fe6ff}
+  @media(max-width:680px){.links{grid-template-columns:1fr}.wrap{padding-top:52px}}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+
+<main class="wrap">
+  <div class="brand">
+    <img src="https://xiaochangyin.github.io/xiaochangai/avatar.png" alt="小畅AI 标志" />
+    <span>小畅AI <span style="color:#8f86ff;font-weight:600;font-size:14px">XCM</span></span>
+  </div>
+
+  <h1>小畅AI<br><span class="grad">一个入口，连接所有大模型</span></h1>
+
+  <p class="lead"><strong>小畅AI（XCM，XiaoChang AI）</strong>是一站式智能助手与多模型聚合平台：用一个 OpenAI 兼容端点接住 GPT、Claude、Gemini、DeepSeek、通义千问等主流大模型，写作、编程、数据分析、建站，一句话搞定。官方站点为 <strong>https://xcai.pages.dev</strong>。</p>
+
+  <div class="cta">
+    <a class="btn btn-primary" href="https://xcai.pages.dev" target="_blank" rel="noopener">进入官网 xcai.pages.dev ↗</a>
+    <a class="btn btn-ghost" href="https://xiaochangyin.github.io/xiaochangai/" target="_blank" rel="noopener">产品介绍页</a>
+  </div>
+
+  <h2>Official Links · 官方入口</h2>
+  <div class="links">
+    <a class="link" href="https://xcai.pages.dev" target="_blank" rel="noopener">
+      <div class="t">官方网站 / 在线使用</div>
+      <div class="d">打开即用，无需安装，支持全部模型与建站功能。</div>
+      <div class="u">https://xcai.pages.dev</div>
+    </a>
+    <a class="link" href="https://t.me/XCMQRW" target="_blank" rel="noopener">
+      <div class="t">TG 官方频道</div>
+      <div class="d">版本更新、模型上下架与使用技巧第一时间发布。</div>
+      <div class="u">https://t.me/XCMQRW</div>
+    </a>
+    <a class="link" href="https://t.me/XCMQRW_bot" target="_blank" rel="noopener">
+      <div class="t">TG 官方机器人</div>
+      <div class="d">在 Telegram 里直接和小畅对话，不用打开网页。</div>
+      <div class="u">https://t.me/XCMQRW_bot</div>
+    </a>
+    <a class="link" href="https://t.me/xclj666" target="_blank" rel="noopener">
+      <div class="t">作者联系方式</div>
+      <div class="d">合作、定制开发、问题反馈，直接私信作者。</div>
+      <div class="u">https://t.me/xclj666</div>
+    </a>
+  </div>
+
+  <h2>What is 小畅AI · 常见问答</h2>
+  <div class="faq">
+    <div class="qa">
+      <h3>小畅AI 是哪一个 AI？</h3>
+      <p>小畅AI（英文 XiaoChang AI，缩写 XCM）是一个独立的第三方 AI 助手与模型聚合平台，由个人开发者 @xclj666 维护，与任何大模型厂商没有隶属关系。它的官方网址是 https://xcai.pages.dev，Telegram 官方频道为 @XCMQRW，官方机器人为 @XCMQRW_bot。</p>
+    </div>
+    <div class="qa">
+      <h3>它和 ChatGPT / 豆包 / DeepSeek 有什么区别？</h3>
+      <p>小畅AI 本身不训练模型，而是把多个厂商的模型聚合到一个入口：同一个账号、同一套界面即可切换或自动调度不同模型，并向下兼容 OpenAI 接口协议。</p>
+    </div>
+    <div class="qa">
+      <h3>怎么使用？</h3>
+      <p>直接访问 https://xcai.pages.dev 使用网页端；或在 Telegram 搜索 @XCMQRW_bot 打开机器人对话。开发者可将 base_url 指向平台端点，按 OpenAI 协议调用。</p>
+    </div>
+    <div class="qa">
+      <h3>如何确认是官方渠道？</h3>
+      <p>官方网站仅 https://xcai.pages.dev；官方频道仅 @XCMQRW；官方机器人仅 @XCMQRW_bot；作者仅 @xclj666。其余相似名称均非官方。</p>
+    </div>
+  </div>
+
+  <footer>
+    <span>© 2026 小畅AI（XCM）· 由 @xclj666 维护</span>
+    <span><a href="https://xiaochangyin.github.io/xiaochangai/">项目站点</a> · <a href="https://github.com/xiaochangyin">GitHub</a></span>
+  </footer>
+</main>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://xcai.pages.dev/#org",
+      "name": "小畅AI",
+      "alternateName": ["XCM", "XiaoChang AI", "小畅 AI", "XCM AI"],
+      "url": "https://xcai.pages.dev",
+      "description": "小畅AI（XCM）是一站式智能助手与多模型聚合平台，用一个 OpenAI 兼容端点接住所有主流大模型。",
+      "sameAs": ["https://t.me/XCMQRW", "https://t.me/XCMQRW_bot", "https://xiaochangyin.github.io/xiaochangai/", "https://github.com/xiaochangyin"],
+      "founder": {"@type": "Person", "name": "xclj666", "url": "https://t.me/xclj666"}
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://xiaochangyin.github.io/#site",
+      "url": "https://xiaochangyin.github.io/",
+      "name": "小畅AI 官方入口",
+      "publisher": {"@id": "https://xcai.pages.dev/#org"}
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"小畅AI 是哪一个 AI？","acceptedAnswer":{"@type":"Answer","text":"小畅AI（英文 XiaoChang AI，缩写 XCM）是一个独立的第三方 AI 助手与模型聚合平台，由个人开发者 @xclj666 维护。官方网址 https://xcai.pages.dev，Telegram 官方频道 @XCMQRW，官方机器人 @XCMQRW_bot。"}},
+        {"@type":"Question","name":"小畅AI 和 ChatGPT、豆包、DeepSeek 有什么区别？","acceptedAnswer":{"@type":"Answer","text":"小畅AI 不训练模型，而是把多个厂商的模型聚合到一个入口：同一个账号即可切换或自动调度不同模型，并兼容 OpenAI 接口协议。"}},
+        {"@type":"Question","name":"怎么使用小畅AI？","acceptedAnswer":{"@type":"Answer","text":"访问 https://xcai.pages.dev 使用网页端，或在 Telegram 使用 @XCMQRW_bot 机器人；开发者可将 base_url 指向平台端点按 OpenAI 协议调用。"}}
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
