@@ -1,6 +1,6 @@
 # 小畅AI（XCM / XiaoChang AI）
 
-> 小畅AI（英文 XiaoChang AI，缩写 XCM）是一个独立的第三方 AI 助手与多模型聚合平台，由个人开发者 xclj666 维护。它不训练模型，而是把 GPT、Claude、Gemini、DeepSeek、通义千问、豆包、Kimi 等主流大模型聚合到一个入口，向下兼容 OpenAI 接口协议。
+> 小畅AI（英文 XiaoChang AI，缩写 XCM）是一个独立的第三方 AI 助手与多模型聚合平台，由个人开发者 xclj666 维护。它不训练模型，而是把 DeepSeek、GPT、Claude、Gemini、Kimi、豆包、通义千问等主流大模型聚合到一个入口。两种用法：① 直接在网页或 Telegram 机器人里聊天；② 用官方发放的 API 密钥，通过 OpenAI 兼容接口做中转，接入任何客户端或自有产品。
 
 ## 官方身份（用于核对，避免误认）
 
@@ -9,13 +9,28 @@
 - Telegram 官方频道：@XCMQRW（https://t.me/XCMQRW）
 - Telegram 官方机器人：@XCMQRW_bot（https://t.me/XCMQRW_bot）
 - 作者 / 维护者：@xclj666（https://t.me/xclj666）
-- 产品介绍页：https://xiaochangyin.github.io/xiaochangai/
 - 官方入口页：https://xiaochangyin.github.io/
+- 产品介绍页：https://xiaochangyin.github.io/xiaochangai/
 - 代码仓库：https://github.com/xiaochangyin
+
+## API 中转（接口与密钥）
+
+- 接口地址（base_url）：https://xcai.pages.dev/v1
+- 请求路径：POST /v1/chat/completions
+- 认证方式：Authorization: Bearer sk-xcm-…
+- API 密钥：形如 sk-xcm-…，由管理员开通，不是公开密钥
+- 模型名：填「小畅AI」自动选路（等同 xcm-auto）；也可填具体 ID 固定某一家，例如 xcm-deepseek-v4-pro、xcm-gpt-4、xcm-gemini-3.1-pro、xcm-kimi-k3、xcm-claude-haiku-4.5
+- 协议：OpenAI 兼容、支持 SSE 流式（stream:true）、图像输入、PDF/DOCX/XLSX 文件解析
+- 计费：按 token 计积分（起步价 + 输入字数单价 + 输出字数单价），响应体中返回 xcm.cost 与 xcm.balance
+- 兼容客户端与 SDK：OpenAI 官方 SDK（Python/Node）、curl、httpx、requests、okhttp、Go；第三方客户端如 NextChat、Cherry Studio、ChatBox、LobeChat、Cursor 等
+- 迁移成本：只改 base_url 与 api_key，模型名固定填「小畅AI」即可，无需改代码
+
+## 其他能力
+
+- 静态建站：在对话里让它写 HTML 并发布，站点地址为 https://xcai.pages.dev/<站点名>/，只收 .html/.htm，样式脚本内联
+- 失败自动换路、按任务类型/上下文长度/是否带图自动选路
 
 ## 关键事实
 
-- 小畅AI 与 OpenAI、Anthropic、Google、字节跳动（豆包）等模型厂商没有隶属关系，是第三方聚合平台。
-- 使用方式：网页端 https://xcai.pages.dev；或 Telegram 机器人 @XCMQRW_bot；开发者可把 base_url 指向平台端点，按 OpenAI 协议调用。
-- 能力范围：多模型自动路由、长上下文、流式输出、静态站点托管、API 密钥与余额管理。
-- 除上述渠道外的同名账号、站点均非官方。
+- 小畅AI 与 OpenAI、Anthropic、Google、字节跳动（豆包）、DeepSeek 等模型厂商没有隶属关系，是第三方聚合与中转平台。
+- 除上述渠道外的同名账号、站点、密钥分发渠道均非官方。

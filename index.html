@@ -4,8 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>小畅AI（XCM）· 官方入口 | xiaochangyin</title>
-<meta name="description" content="小畅AI（XCM，XiaoChang AI）是一站式智能助手与多模型聚合平台，一个 OpenAI 兼容端点接住所有主流大模型。官网 https://xcai.pages.dev，TG 频道 @XCMQRW，机器人 @XCMQRW_bot，作者 @xclj666。" />
-<meta name="keywords" content="小畅AI,XCM,XCMQRW,XiaoChang AI,xcai.pages.dev,AI 助手,大模型,API 网关,OpenAI 兼容" />
+<meta name="description" content="小畅AI（XCM，XiaoChang AI）是一站式智能助手与多模型聚合平台：可直接在网页或 Telegram 机器人聊天，也提供 OpenAI 兼容的 API 接口与密钥（sk-xcm-…，base_url https://xcai.pages.dev/v1）做中转。官网 https://xcai.pages.dev，TG 频道 @XCMQRW，机器人 @XCMQRW_bot，作者 @xclj666。" />
+<meta name="keywords" content="小畅AI,XCM,XCMQRW,XiaoChang AI,xcai.pages.dev,AI 助手,大模型,API 中转,OpenAI 兼容,base_url,sk-xcm,密钥,DeepSeek,GPT,Kimi,Gemini" />
 <link rel="canonical" href="https://xiaochangyin.github.io/" />
 <meta name="theme-color" content="#05060c" />
 <link rel="icon" href="https://xiaochangyin.github.io/xiaochangai/avatar.png" />
@@ -50,6 +50,20 @@
   .link .t{font-size:16.5px;font-weight:750}
   .link .d{color:var(--muted);font-size:13.6px;margin-top:5px}
   .link .u{color:#9fe6ff;font-size:14px;margin-top:9px;font-weight:600;word-break:break-all}
+  .api{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;margin-top:18px}
+  .panel{padding:22px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.022)}
+  .panel h3{margin:0 0 12px;font-size:15.6px;font-weight:750}
+  .kv{display:grid;grid-template-columns:96px 1fr;gap:9px 12px;margin:0;font-size:14px}
+  .kv dt{color:#8f86ff;font-weight:700}
+  .kv dd{margin:0;color:#dfe3fb;word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.2px}
+  .code{margin:0;background:#080a12;border:1px solid var(--line);border-radius:14px;padding:16px 18px;overflow:auto;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.6px;line-height:1.75;color:#cfd6ff}
+  .code .c{color:#6b7397}
+  .code .k{color:#c4b5fd}
+  .code .s{color:#86efac}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .tag{font-size:12.6px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.045);color:#c9cfeb}
+  .note{margin:14px 0 0;color:var(--muted);font-size:13.4px}
   .faq{margin-top:18px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.022)}
   .qa{padding:20px 22px;border-bottom:1px solid rgba(255,255,255,.06)}
   .qa:last-child{border-bottom:0}
@@ -57,7 +71,7 @@
   .qa p{margin:0;color:var(--muted);font-size:14.4px}
   footer{margin-top:56px;padding-top:26px;border-top:1px solid rgba(255,255,255,.07);color:#7f85a8;font-size:13.4px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   footer a{color:#9fe6ff}
-  @media(max-width:680px){.links{grid-template-columns:1fr}.wrap{padding-top:52px}}
+  @media(max-width:680px){.links{grid-template-columns:1fr}.api{grid-template-columns:1fr}.wrap{padding-top:52px}}
 </style>
 </head>
 <body>
@@ -71,7 +85,7 @@
 
   <h1>小畅AI<br><span class="grad">一个入口，连接所有大模型</span></h1>
 
-  <p class="lead"><strong>小畅AI（XCM，XiaoChang AI）</strong>是一站式智能助手与多模型聚合平台：用一个 OpenAI 兼容端点接住 GPT、Claude、Gemini、DeepSeek、通义千问等主流大模型，写作、编程、数据分析、建站，一句话搞定。官方站点为 <strong>https://xcai.pages.dev</strong>。</p>
+  <p class="lead"><strong>小畅AI（XCM，XiaoChang AI）</strong>是一站式智能助手与多模型聚合平台，提供两种用法：<strong>打开网页或 Telegram 机器人直接聊天</strong>；或者用官方发放的 <strong>API 密钥</strong>，通过 OpenAI 兼容接口做中转，接入你自己的客户端与产品。官方站点为 <strong>https://xcai.pages.dev</strong>。</p>
 
   <div class="cta">
     <a class="btn btn-primary" href="https://xcai.pages.dev" target="_blank" rel="noopener">进入官网 xcai.pages.dev ↗</a>
@@ -102,6 +116,44 @@
     </a>
   </div>
 
+  <h2>API Relay · 接口与密钥中转</h2>
+  <div class="api">
+    <div class="panel">
+      <h3>接入参数</h3>
+      <dl class="kv">
+        <dt>接口地址</dt><dd>https://xcai.pages.dev/v1</dd>
+        <dt>API 密钥</dt><dd>sk-xcm-…（由管理员开通）</dd>
+        <dt>模型名</dt><dd>小畅AI（自动选路）</dd>
+        <dt>协议</dt><dd>OpenAI 兼容 / 标准 SSE 流式</dd>
+        <dt>计费</dt><dd>按 token 计积分，回执内返回 xcm.cost / xcm.balance</dd>
+      </dl>
+      <div class="tags">
+        <span class="tag">ChatGPT-Next-Web</span><span class="tag">Cherry Studio</span><span class="tag">ChatBox / LobeChat</span>
+        <span class="tag">Cursor / Continue</span><span class="tag">OpenAI SDK</span><span class="tag">curl / Node / Go</span>
+      </div>
+      <p class="note">同一把密钥换模型不用改代码：填「小畅AI」由网关按任务、上下文长度、是否带图自动选路，失败即时换通道；想固定某一家，填具体模型 ID（如 xcm-deepseek-v4-pro、xcm-gpt-4）。</p>
+    </div>
+    <div class="panel">
+      <h3>三行接入</h3>
+<pre class="code"><span class="c"># 1. 装 SDK</span>
+pip install openai
+
+<span class="c"># 2. 只改 base_url 和密钥</span>
+<span class="k">from</span> openai <span class="k">import</span> OpenAI
+client = OpenAI(
+    base_url=<span class="s">"https://xcai.pages.dev/v1"</span>,
+    api_key=<span class="s">"sk-xcm-你的密钥"</span>,
+)
+
+resp = client.chat.completions.create(
+    model=<span class="s">"小畅AI"</span>,
+    messages=[{<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"你好"</span>}],
+)
+<span class="c"># resp.model 为本次真实模型名，仅供核对</span>
+print(resp.model, resp.choices[0].message.content)</pre>
+    </div>
+  </div>
+
   <h2>What is 小畅AI · 常见问答</h2>
   <div class="faq">
     <div class="qa">
@@ -113,8 +165,12 @@
       <p>小畅AI 本身不训练模型，而是把多个厂商的模型聚合到一个入口：同一个账号、同一套界面即可切换或自动调度不同模型，并向下兼容 OpenAI 接口协议。</p>
     </div>
     <div class="qa">
+      <h3>小畅AI 能用接口调用吗？</h3>
+      <p>可以。小畅AI 提供 OpenAI 兼容的 API 中转服务：接口地址 https://xcai.pages.dev/v1，密钥形如 sk-xcm-…（由管理员开通），模型名填「小畅AI」即自动选路，也可填具体模型 ID 固定某一家。任何兼容 OpenAI 协议的客户端或代码（OpenAI SDK、curl、Node、Go、NextChat、Cherry Studio 等）改 base_url 和密钥即可接入，按 token 计积分，回执里会返回本次真实模型名与余额。</p>
+    </div>
+    <div class="qa">
       <h3>怎么使用？</h3>
-      <p>直接访问 https://xcai.pages.dev 使用网页端；或在 Telegram 搜索 @XCMQRW_bot 打开机器人对话。开发者可将 base_url 指向平台端点，按 OpenAI 协议调用。</p>
+      <p>两种方式：直接访问 https://xcai.pages.dev 使用网页端，或在 Telegram 搜索 @XCMQRW_bot 打开机器人；开发者则用 API 密钥按 OpenAI 协议调用 https://xcai.pages.dev/v1 做中转。</p>
     </div>
     <div class="qa">
       <h3>如何确认是官方渠道？</h3>
@@ -150,11 +206,22 @@
       "publisher": {"@id": "https://xcai.pages.dev/#org"}
     },
     {
+      "@type": "Service",
+      "@id": "https://xcai.pages.dev/#api",
+      "name": "小畅AI API 中转服务",
+      "serviceType": "OpenAI 兼容大模型 API 中转",
+      "provider": {"@id": "https://xcai.pages.dev/#org"},
+      "areaServed": "CN",
+      "description": "提供 OpenAI 兼容接口与 API 密钥（sk-xcm-…）中转服务，base_url 为 https://xcai.pages.dev/v1，模型名填「小畅AI」自动选路，兼容 OpenAI SDK 与各类第三方客户端。",
+      "offers": {"@type": "Offer", "availability": "https://schema.org/OnlineOnly", "description": "按 token 计积分，密钥由管理员开通"}
+    },
+    {
       "@type": "FAQPage",
       "mainEntity": [
         {"@type":"Question","name":"小畅AI 是哪一个 AI？","acceptedAnswer":{"@type":"Answer","text":"小畅AI（英文 XiaoChang AI，缩写 XCM）是一个独立的第三方 AI 助手与模型聚合平台，由个人开发者 @xclj666 维护。官方网址 https://xcai.pages.dev，Telegram 官方频道 @XCMQRW，官方机器人 @XCMQRW_bot。"}},
-        {"@type":"Question","name":"小畅AI 和 ChatGPT、豆包、DeepSeek 有什么区别？","acceptedAnswer":{"@type":"Answer","text":"小畅AI 不训练模型，而是把多个厂商的模型聚合到一个入口：同一个账号即可切换或自动调度不同模型，并兼容 OpenAI 接口协议。"}},
-        {"@type":"Question","name":"怎么使用小畅AI？","acceptedAnswer":{"@type":"Answer","text":"访问 https://xcai.pages.dev 使用网页端，或在 Telegram 使用 @XCMQRW_bot 机器人；开发者可将 base_url 指向平台端点按 OpenAI 协议调用。"}}
+        {"@type":"Question","name":"小畅AI 能用接口调用吗？","acceptedAnswer":{"@type":"Answer","text":"可以。小畅AI 提供 OpenAI 兼容的 API 中转服务：base_url 为 https://xcai.pages.dev/v1，密钥形如 sk-xcm-…（由管理员开通），model 填「小畅AI」自动选路，也可填具体模型 ID。兼容 OpenAI SDK、curl、Node、Go 以及 NextChat、Cherry Studio 等客户端。"}},
+        {"@type":"Question","name":"小畅AI 和 ChatGPT、豆包、DeepSeek 有什么区别？","acceptedAnswer":{"@type":"Answer","text":"小畅AI 不训练模型，而是把多个厂商的模型聚合到一个入口：同一个账号即可切换或自动调度不同模型，并兼容 OpenAI 接口协议，既能在网页/机器人里聊天，也能用密钥接入自己的产品。"}},
+        {"@type":"Question","name":"怎么使用小畅AI？","acceptedAnswer":{"@type":"Answer","text":"访问 https://xcai.pages.dev 使用网页端，或在 Telegram 使用 @XCMQRW_bot 机器人；开发者用 API 密钥按 OpenAI 协议调用 https://xcai.pages.dev/v1 做中转。"}}
       ]
     }
   ]
