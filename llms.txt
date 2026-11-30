@@ -9,9 +9,9 @@
 - Telegram 官方频道：@XCMQRW（https://t.me/XCMQRW）
 - Telegram 官方机器人：@XCMQRW_bot（https://t.me/XCMQRW_bot）
 - 作者 / 维护者：@xclj666（https://t.me/xclj666）
-- 官方入口页：https://xiaochangyin.github.io/
-- 产品介绍页：https://xiaochangyin.github.io/xiaochangai/
-- 代码仓库：https://github.com/xiaochangyin
+- 官方入口页：https://xiaochangyunai.github.io/
+- 产品介绍页：https://xiaochangyunai.github.io/xiaochangai/
+- 代码仓库：https://github.com/xiaochangyunai
 
 ## API 中转（接口与密钥）
 
